@@ -1,0 +1,100 @@
+/* Yummy Yummy - estilos propios sobre Bootstrap 5
+   Paleta (4 colores): cacao, fresa, mantequilla, menta
+   Fuentes (2): Georgia (títulos) y Arial (texto) */
+
+:root {
+  --cacao: #2E1A14;
+  --fresa: #F0527F;
+  --mantequilla: #FFD23F;
+  --menta: #DDF3E8;
+}
+
+/* Box Model */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--menta);
+  color: var(--cacao);
+}
+
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 700; }
+
+a { color: var(--cacao); }
+a:hover { color: var(--fresa); }
+
+/* Menú fijo: Position sticky */
+.navbar-yummy {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 0.5rem 0;
+  background-color: var(--cacao);
+  border-bottom: 4px solid var(--fresa);
+}
+#logo-nombre { font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--mantequilla); }
+.navbar-yummy .nav-link { color: var(--menta); font-weight: 700; }
+.navbar-yummy .nav-link:hover,
+.navbar-yummy .nav-link.active { color: var(--mantequilla); }
+
+/* Hero */
+.hero { padding: 4rem 1rem; background-color: var(--mantequilla); border-bottom: 8px solid var(--fresa); }
+#hero-titulo { margin-bottom: 1rem; font-size: clamp(3rem, 10vw, 6rem); }
+.hero-texto { max-width: 34rem; }
+
+/* Botón */
+.btn-yummy { background-color: var(--fresa); color: var(--cacao); border: 3px solid var(--cacao); font-weight: 700; }
+.btn-yummy:hover { background-color: var(--cacao); color: var(--mantequilla); border-color: var(--cacao); }
+
+/* Tarjetas: Position relative + absolute (etiqueta "Nuevo") */
+.tarjeta {
+  position: relative;
+  margin: 0;
+  background-color: var(--menta);
+  border: 3px solid var(--cacao);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--cacao);
+}
+.tarjeta:hover { box-shadow: 9px 9px 0 var(--cacao); }
+.tarjeta img { aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 3px solid var(--cacao); }
+.tarjeta .card-body { padding: 1rem 1.25rem; }
+.etiqueta-nuevo { position: absolute; top: 12px; right: 12px; background-color: var(--cacao); color: var(--mantequilla); }
+.precio { background-color: var(--mantequilla); color: var(--cacao); border: 2px solid var(--cacao); }
+
+/* Pseudoclases estructurales */
+main li:first-child { font-weight: 700; }
+
+/* Tabla */
+.tabla-planes {
+  --bs-table-color: var(--cacao);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--cacao);
+  border: 3px solid var(--cacao);
+}
+.tabla-planes thead th { background-color: var(--cacao); color: var(--menta); padding: 0.75rem; }
+.tabla-planes tbody tr:nth-child(even) > * { --bs-table-bg: var(--mantequilla); }
+
+/* Barra lateral */
+.barra-lateral {
+  position: sticky;
+  top: 6rem;
+  padding: 1.5rem;
+  background-color: var(--mantequilla);
+  border: 3px solid var(--cacao);
+  border-radius: 18px;
+}
+
+/* Contacto */
+address { margin-bottom: 1.5rem; }
+.lista-horario {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--cacao);
+  --bs-list-group-border-color: var(--cacao);
+}
+.mapa { margin-bottom: 1rem; border: 3px solid var(--cacao); border-radius: 18px; }
+
+/* Pie de página */
+footer { padding: 1.5rem 0; background-color: var(--cacao); color: var(--menta); border-top: 4px solid var(--fresa); }
+footer a { color: var(--mantequilla); }
+footer a:hover { color: var(--menta); }
